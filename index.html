@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Diary Adit & Eka</title>
+<meta name="claude:search" content="Diary interaktif pasangan Adit dan Eka dari chat WhatsApp mereka. Ada buku diary yang dibuka, cerita jadian, tiga game kecil, kalender anniversary dan bulanan, serta kado kejutan. Tampilannya seperti scrapbook pastel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe9ee;--paper:#fffaf3;--ink:#3b2a38;--soft:#8a6f80;--rose:#e8607a;--mint:#bfe8d8;--sun:#ffd98a;--line:#f2d3da;--me:#d8f2e6;--her:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1a28;--paper:#3a2837;--ink:#fbeaf0;--soft:#c9a9bb;--rose:#ff8fa6;--mint:#2f5a4c;--sun:#8a6a22;--line:#5a4056;--me:#2f5a4c;--her:#4a3447}}
+:root[data-theme="dark"]{--bg:#2a1a28;--paper:#3a2837;--ink:#fbeaf0;--soft:#c9a9bb;--rose:#ff8fa6;--mint:#2f5a4c;--sun:#8a6a22;--line:#5a4056;--me:#2f5a4c;--her:#4a3447}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,.hand{font-family:Caveat,"Segoe Script",cursive;font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#fx i{position:absolute;bottom:-30px;font-style:normal;opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg)}}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:5px;background:var(--rose);width:0;transition:width .5s;z-index:5}
+main{position:relative;height:100%;max-width:480px;margin:0 auto;padding:18px 16px 84px;overflow-y:auto}
+.sc{display:none;animation:pg .6s}
+.sc.on{display:block}
+@keyframes pg{from{opacity:0;transform:rotate(-2deg) translateY(14px)}}
+.card{background:var(--paper);border-radius:14px 22px 16px 24px;padding:18px;box-shadow:0 6px 0 var(--line);border:2px solid var(--line);position:relative}
+.date{color:var(--rose);font-size:1.5rem}
+h2{font-size:2.1rem;margin:2px 0 10px;line-height:1}
+.chat{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.b{max-width:84%;padding:8px 12px;border-radius:16px;font-size:.95rem;opacity:0;transform:scale(.7);animation:pop .4s forwards}
+.b small{display:block;color:var(--soft);font-size:.7rem}
+.b.a{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
+.b.e{align-self:flex-start;background:var(--her);border:1px solid var(--line);border-bottom-left-radius:4px}
+@keyframes pop{to{opacity:1;transform:none}}
+.note{font-family:Caveat,cursive;font-size:1.35rem;color:var(--soft);transform:rotate(-1.5deg);margin:8px 0 0}
+.stamp{display:inline-block;border:4px double var(--rose);color:var(--rose);padding:4px 14px;font-size:1.8rem;transform:rotate(-6deg);border-radius:10px;animation:st .5s .3s backwards}
+@keyframes st{from{transform:scale(3) rotate(10deg);opacity:0}}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;background:linear-gradient(transparent,var(--bg) 40%)}
+button{font:800 1rem Nunito,sans-serif;border:0;border-radius:99px;padding:12px 24px;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:none}
+button.g{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#book{width:230px;height:300px;margin:12vh auto 18px;background:var(--rose);border-radius:8px 20px 20px 8px;box-shadow:-10px 0 0 #c24a63,0 14px 30px rgba(0,0,0,.25);display:grid;place-items:center;text-align:center;color:#fff;cursor:pointer;transform-origin:left;transition:transform 1s;animation:bob 3s ease-in-out infinite}
+#book.open{transform:perspective(900px) rotateY(-70deg);opacity:0}
+@keyframes bob{50%{translate:0 -10px}}
+#book h1{font-size:3rem;margin:0;line-height:.95}
+.arena{position:relative;height:330px;background:var(--paper);border:2px dashed var(--rose);border-radius:20px;overflow:hidden;touch-action:manipulation}
+.fall{position:absolute;top:-50px;font-size:2.2rem;cursor:pointer;animation:fl linear forwards;user-select:none}
+@keyframes fl{to{top:340px}}
+.score{font-size:1.4rem;color:var(--rose)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;border-radius:14px;background:var(--rose);color:transparent;font-size:2rem;display:grid;place-items:center;border:0;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .35s}
+.mc.f{background:var(--paper);color:inherit;transform:rotateY(180deg) rotateY(180deg);border:2px solid var(--rose)}
+.mc.m{background:var(--mint);color:inherit;animation:jum .5s}
+@keyframes jum{40%{transform:scale(1.25) rotate(8deg)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal b{font-size:.75rem;color:var(--soft)}
+.cal button{padding:0;aspect-ratio:1;font-size:.85rem;background:transparent;color:var(--ink);box-shadow:none;border-radius:10px;position:relative}
+.cal .ev{background:var(--sun);font-weight:800}
+.cal .tod{outline:2px solid var(--rose)}
+.cal .ev::after{content:attr(data-e);position:absolute;top:-2px;right:0;font-size:.7rem}
+.cal .x{visibility:hidden}
+.q button{display:block;width:100%;margin:8px 0;text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.q .ok{background:var(--mint);border-color:#4cb08a;animation:jum .5s}
+.q .no{background:#ffd0d6;border-color:var(--rose);animation:sh .4s}
+@keyframes sh{25%{translate:-8px}75%{translate:8px}}
+#gift{font-size:7rem;text-align:center;cursor:pointer;user-select:none;margin:8vh 0 0}
+#gift.sh{animation:sh .35s}
+#letter{display:none}
+.cd{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.cd div{background:var(--sun);border-radius:12px;padding:8px 10px;text-align:center;min-width:58px;color:#3b2a38}
+.cd b{font-size:1.5rem;display:block}
+.conf{position:fixed;top:-20px;font-size:1.6rem;animation:cf 3s linear forwards;pointer-events:none;z-index:50}
+@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
+.ctr{text-align:center}
+.stk{position:absolute;font-size:1.8rem;animation:wb 3s ease-in-out infinite;cursor:pointer;user-select:none;z-index:2}
+@keyframes wb{50%{transform:rotate(14deg) translateY(-6px)}}
+.sp{position:fixed;pointer-events:none;z-index:40;font-size:1.3rem;animation:spk 1.1s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.hb{height:16px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.hb i{display:block;height:100%;width:0;background:var(--rose);transition:width .1s}
+#hug{font-size:6rem;background:none;box-shadow:none;padding:0;color:inherit}
+#ov{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:hidden;display:none;padding:calc(18px + env(safe-area-inset-top,0px)) 16px}
+.bl{position:absolute;bottom:-90px;width:64px;height:78px;border-radius:50% 50% 48% 48%;display:grid;place-items:center;font-size:1.6rem;cursor:pointer;animation:rise linear forwards;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12)}
+@keyframes rise{to{bottom:105%}}
+.rs{position:absolute;left:16px;right:16px;top:110px;text-align:center;font-family:Caveat,cursive;font-size:1.8rem;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#fx{display:none}}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<div id="bar"></div>
+<main id="m"></main>
+<div id="ov"></div>
+<nav><button class="g" id="prev" aria-label="Kembali">Kembali</button><button id="next">Lanjut</button></nav>
+<script>
+var E=function(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+var fx=document.getElementById('fx');
+for(var i=0;i<14;i++){var s=document.createElement('i');s.textContent=['🤍','💗','✨','🌸'][i%4];s.style.left=(i*7.3)%100+'%';s.style.fontSize=(14+i%4*8)+'px';s.style.animationDuration=(9+i%5*3)+'s';s.style.animationDelay=(-i*2)+'s';fx.appendChild(s)}
+
+function chat(rows){return '<div class="chat">'+rows.map(function(r,i){return '<div class="b '+r[0]+'" style="animation-delay:'+(.5+i*1.1)+'s"><small>'+(r[0]=='a'?'Adit':'Eka')+'</small>'+r[1]+'</div>'}).join('')+'</div>'}
+function page(date,title,rows,note,extra){return '<div class="card"><span class="stk" style="top:-14px;right:14px">'+['🌸','🍲','🎁','💌','🌙','✨'][title.length%6]+'</span><span class="stk" style="bottom:-14px;left:12px;animation-delay:-1s">🤍</span><div class="date hand">'+date+'</div><h2>'+title+'</h2>'+(extra||'')+chat(rows)+'<p class="note">'+note+'</p><p class="hand ctr" style="color:var(--soft);font-size:1.2rem">ketuk bubble chat untuk kirim 💗</p></div>'}
+
+var S=[];
+S.push({h:'<div id="book" tabindex="0" role="button" aria-label="Buka diary"><div><div style="font-size:3rem">🤍</div><h1>Diary<br>Adit & Eka</h1><p class="hand" style="font-size:1.4rem;margin:8px 0 0">ketuk untuk membuka</p></div></div>',init:function(){var b=document.getElementById('book');var go=function(){b.classList.add('open');setTimeout(function(){go2(P.cur>1?P.cur:1)},700)};if(P.cur>1)b.querySelector('p').textContent='ketuk untuk melanjutkan';b.onclick=go;b.onkeydown=function(e){if(e.key=='Enter')go()}},nav:0});
+
+S.push({h:page('22 November 2026','Hari pertama di WhatsApp',[['a','hii'],['e','haiii'],['e','ini makan sih… soto 🍲'],['a','intinya aku diledekin nggak punya pacar 😭'],['a','aku suka sama kamu dah. Beberapa hari kemarin mau bilang nggak berani'],['e','kasih aku waktu dulu yaaa'],['a','terserah keputusan kamu, aku terima']],'Adit deg-degan. Eka minta waktu sampai besok.')});
+
+S.push({h:page('23 November 2026, pukul 17.01','Jawabannya…',[['a','gimana yang kemarin?'],['e','kalau aku mau?'],['a','mau yaudah, nggak mau temenan aja'],['e','<b>mau kok</b> 🤍'],['a','mauuu beneran?'],['e','aku mau karena sayang+cinta, meskipun baru kenal tapi sama kamu nyaman gituuu']],'Hari paling penting di diary ini.','<div class="stamp hand">JADIAN! 23 Nov 2026</div>')});
+
+S.push({h:'<div class="card ctr"><h2>Game 1: Tangkap hati</h2><p>Ketuk 🤍 sampai 10. Hati-hati, ☔ hujan bikin skor turun!</p><div class="score">Skor: <span id="sc1">0</span>/10</div><div class="arena" id="ar"></div></div>',init:function(){var n=0,go=1,sc=document.getElementById('sc1'),ar=document.getElementById('ar'),nx=document.getElementById('next');nx.disabled=1;var t=setInterval(function(){if(!go||!document.body.contains(ar))return clearInterval(t);var r=Math.random()<.22,e=document.createElement('span');e.className='fall';e.textContent=r?'☔':'🤍';e.style.left=Math.random()*80+'%';e.style.animationDuration=(2.2+Math.random()*1.5)+'s';e.onpointerdown=function(){if(!go)return;n=Math.max(0,n+(r?-1:1));sc.textContent=n;e.remove();if(n>=10){go=0;ar.innerHTML='<h2 style="padding-top:110px;text-align:center">Kamu menang! 🎉</h2>';boom();nx.disabled=0}};ar.appendChild(e);setTimeout(function(){e.remove()},4000)},650)},lock:1});
+
+S.push({h:page('26 – 27 November 2026','Kejutan dan komitmen',[['a','aku sebenarnya ada kejutan, tapi harus ketemu dulu baru aku kasih'],['a','satu barang, sama gelang buat kamu 🎁'],['a','kamu manja aku suka'],['a','aku jadi pacar kamu seutuhnya, ini komitmen aku dan harapan aku'],['e','aku juga gamau sama yang lain, apalagi di belakang kamu']],'Gelangnya masih menunggu tanggal ketemu.')});
+
+S.push({h:'<div class="card ctr"><h2>Game 2: Pasangan kenangan</h2><p>Cocokkan semua kartu. Langkah: <b id="mv">0</b></p><div class="mem" id="mem"></div></div>',init:function(){var ic=['🍲','🎮','💍','🌧️'],c=ic.concat(ic).sort(function(){return Math.random()-.5}),g=document.getElementById('mem'),o=[],mv=0,done=0,nx=document.getElementById('next');nx.disabled=1;c.forEach(function(x){var b=document.createElement('button');b.className='mc';b.textContent=x;b.setAttribute('aria-label','kartu');b.onclick=function(){if(o.length>1||b.classList.contains('f')||b.classList.contains('m'))return;b.classList.add('f');o.push(b);if(o.length==2){document.getElementById('mv').textContent=++mv;var a=o[0],d=o[1];if(a.textContent==d.textContent){a.className=d.className='mc m';o=[];if(++done==4){boom();nx.disabled=0}}else setTimeout(function(){a.classList.remove('f');d.classList.remove('f');o=[]},700)}};g.appendChild(b)})},lock:1});
+
+S.push({h:page('29 November 2026','Surat dari Adit',[['a','i just wanna say aku sayang banget sama kamu. Aku suka kamu kasih kabar setiap mau pergi, pap random dari kamu, disuruh mamam, denger suara kamu…'],['a','notif dari kamu adalah hal yang paling aku tunggu 💗'],['a','kamu yang terakhir aku cintai, semoga kamu tetap sama aku'],['e','i love you more sayang 🤍 tetep di sini sekarang dan seterusnya']],'Pesan terpanjang yang pernah Adit ketik.')});
+
+S.push({h:'<div class="card"><h2>Kalender kita 📅</h2><div class="ctr hand" style="font-size:1.4rem">Sudah jadian: <b id="up" style="color:var(--rose)"></b></div><div class="ctr"><button class="g" id="pm" aria-label="Bulan sebelumnya" style="padding:6px 14px">‹</button> <b id="mn" style="display:inline-block;min-width:140px"></b> <button class="g" id="nm" aria-label="Bulan berikutnya" style="padding:6px 14px">›</button></div><div class="cal" id="cal"></div><p class="note" id="cn">Ketuk tanggal yang berwarna kuning.</p><div class="ctr" style="margin-top:12px"><div class="hand" id="nl" style="font-size:1.4rem"></div><div class="cd" id="cd3"></div><button id="bm">🔒 Terkunci</button><p class="note" id="bn"></p><button class="g" id="rst" style="padding:6px 14px">Baca dari awal</button></div></div>',init:cal});
+
+S.push({h:page('1 – 5 Desember 2026','Pengen ketemu',[['a','aku tadi malem mimpi ketemu sama kamu'],['e','kayanya seru ya kalau ketemu beneran'],['a','kamu itu orang yang aku sayang ke 2, setelah mama ku 🥹'],['a','tanggal 24 gimana?'],['e','okeyy tanggal 24 yaaa'],['a','pagiii sayang aku cinta kuu iloveyou tooo']],'Janji pertama ketemu: 24 Desember. Ada kejutan di akhir diary.')});
+
+var Q=[['Eka makan apa waktu chat pertama?',['Bakso','Soto','Nasi goreng'],1],['Game yang dimainkan Eka?',['ML','Free Fire','Roblox'],0],['Tanggal jadian Adit & Eka?',['22 November','23 November','24 November'],1],['Adit bilang Eka orang yang disayang ke berapa, setelah mama?',['Ke 2','Ke 5','Pertama'],0]];
+S.push({h:'<div class="card q"><h2>Game 3: Kuis kenangan</h2><p id="qq"></p><div id="qa"></div></div>',init:function(){var i=0,sc=0,nx=document.getElementById('next');nx.disabled=1;function show(){var q=Q[i],qq=document.getElementById('qq'),qa=document.getElementById('qa');qq.innerHTML='<b>'+(i+1)+'/4</b> '+q[0];qa.innerHTML='';q[1].forEach(function(t,k){var b=document.createElement('button');b.textContent=t;b.onclick=function(){if(qa.dataset.l)return;qa.dataset.l=1;b.className=k==q[2]?'ok':'no';if(k==q[2])sc++;qa.children[q[2]].classList.add('ok');setTimeout(function(){qa.dataset.l='';if(++i<4)show();else{qq.innerHTML='<h2>Nilai: '+sc+'/4 '+(sc>2?'🥰':'😅')+'</h2>';qa.innerHTML='';nx.disabled=0;boom()}},1100)};qa.appendChild(b)})}show()},lock:1});
+
+S.push({h:'<div class="card ctr"><h2>Satu kejutan terakhir…</h2><div id="gift" role="button" tabindex="0" aria-label="Buka kado">🎁</div><p class="hand" id="gh" style="font-size:1.5rem">ketuk kadonya 3 kali</p><div id="letter"><h2>Untuk Eka 🤍</h2><p style="text-align:left">Terima kasih sudah bilang “mau kok” hari itu. Dari pesan pertama sampai sekarang, kamu selalu jadi notif yang paling Adit tunggu. Gelang dan barang kecil itu menunggu di tanggal ketemu kita.</p><p class="hand" style="font-size:1.5rem;color:var(--rose)">Hitung mundur ketemu, 24 Desember 2026:</p><div class="cd" id="cd"></div><p class="note" id="cm"></p><p class="hand" style="font-size:1.8rem">Selamat anniversary kecil kita 💗<br>— Adit</p></div></div>',init:function(){var g=document.getElementById('gift'),n=0;function t(){n++;g.classList.remove('sh');void g.offsetWidth;g.classList.add('sh');document.getElementById('gh').textContent=n<3?'lagi '+(3-n)+'x…':'';if(n>=3){g.textContent='💌';boom();setTimeout(function(){document.getElementById('letter').style.display='block';g.style.display='none';cd();nx.style.display=''},500)}}g.onclick=t;g.onkeydown=function(e){if(e.key=='Enter')t()}},nav:0});
+
+function cd(){var T=new Date(2026,11,24,0,0,0),el=document.getElementById('cd');function u(){var d=T-new Date();if(d<=0){el.innerHTML='';document.getElementById('cm').textContent='Hari ini hari-H. Selamat bertemu! 🥹';return}var x=[['hari',86400000],['jam',3600000],['mnt',60000],['dtk',1000]],h='';x.forEach(function(p){h+='<div><b>'+Math.floor(d/p[1])%(p[0]=='hari'?9999:p[0]=='jam'?24:60)+'</b>'+p[0]+'</div>'});el.innerHTML=h;document.getElementById('cm').textContent='Hari ke-'+(Math.floor((new Date()-J)/864e5)+1)+' pacaran. Semoga rencananya lancar ya!'}u();var iv=setInterval(function(){if(!document.body.contains(el))return clearInterval(iv);u()},1000)}
+
+var J=new Date(2026,10,23,17,1,0);
+var EV={'2026-11-23':['💞','Jadian! 23 Nov 2026, pukul 17.01'],'2026-12-24':['🎁','Rencana ketemu pertama kali'],'2027-2-25':['🎂','Ulang tahun Eka (lahir 2010)'],'2027-10-15':['🎂','Ulang tahun Adit (lahir 2009)'],'2027-11-23':['💍','Anniversary 1 tahun! 🥹']};
+function cal(){var bm=document.getElementById('bm');bm.onclick=function(){if(msInfo().ok)openMs()};document.getElementById('rst').onclick=function(){go2(1)};
+function tk(){var m=msInfo(),d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),23);if(d>=t)t=new Date(d.getFullYear(),d.getMonth()+1,23);if(t<new Date(2026,11,23))t=new Date(2026,11,23);var k=(t.getFullYear()-2026)*12+t.getMonth()-10,x=t-d,el=document.getElementById('cd3');if(!el)return clearInterval(ti);document.getElementById('nl').textContent='Menuju '+(k==12?'anniversary 1 tahun':'bulanan ke-'+k);el.innerHTML=[['hari',864e5,9999],['jam',36e5,24],['mnt',6e4,60],['dtk',1e3,60]].map(function(p){return '<div><b>'+Math.floor(x/p[1])%p[2]+'</b>'+p[0]+'</div>'}).join('');bm.textContent=m.ok?'🎁 Buka hadiah hari ini!':'🔒 Terkunci sampai tanggal 23';bm.disabled=!m.ok;document.getElementById('bn').textContent=m.ok?'Hari spesial! Ketuk hadiahnya.':'Terbuka otomatis tepat di tanggal bulanan. Hadiah yang sudah dibuka: '+P.claimed.length}
+var ti=setInterval(tk,1000);tk();
+var y=2026,mo=10,N=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];function up(){var d=new Date()-J,e=document.getElementById('up');if(!e)return;e.textContent=Math.floor(d/864e5)+' hari '+Math.floor(d/36e5)%24+' jam '+Math.floor(d/6e4)%60+' mnt'}up();var iv=setInterval(function(){if(!document.getElementById('up'))return clearInterval(iv);up()},30000);
+function r(){var g=document.getElementById('cal'),f=new Date(y,mo,1).getDay(),L=new Date(y,mo+1,0).getDate(),h='';document.getElementById('mn').textContent=N[mo]+' '+y;['M','S','S','R','K','J','S'].forEach(function(d){h+='<b>'+d+'</b>'});for(var i=0;i<f;i++)h+='<button class="x"></button>';var td=new Date();for(var d=1;d<=L;d++){var k=y+'-'+(mo+1)+'-'+d,e=EV[k]||EV[y+'-'+(mo+1)+'-'+d],mb=d==23&&(y>2026||mo>10);var tag=e?e[0]:mb?'💗':'';var cl=(tag?'ev':'')+(td.getFullYear()==y&&td.getMonth()==mo&&td.getDate()==d?' tod':'');h+='<button class="'+cl+'" data-e="'+tag+'" data-k="'+k+'" data-m="'+(mb?1:0)+'">'+d+'</button>'}g.innerHTML=h}
+document.getElementById('cal').onclick=function(e){var b=e.target.closest('button');if(!b||!b.dataset.k)return;var ev=EV[b.dataset.k],n=document.getElementById('cn');if(ev)n.textContent=ev[0]+' '+ev[1];else if(b.dataset.m=='1'){var mm=(y-2026)*12+mo-10;n.textContent='💗 Bulanan ke-'+mm+' (tiap tanggal 23)'}else n.textContent='Belum ada catatan di tanggal ini.'};
+document.getElementById('pm').onclick=function(){if(y==2026&&mo==10)return;if(--mo<0){mo=11;y--}r()};document.getElementById('nm').onclick=function(){if(y==2027&&mo==10)return;if(++mo>11){mo=0;y++}r()};r()}
+
+function boom(){for(var i=0;i<34;i++){var c=document.createElement('span');c.className='conf';c.textContent=['🎉','💗','✨','🌸','🤍'][i%5];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},4200,c)}}
+
+var cur=0,M=document.getElementById('m'),nx=document.getElementById('next'),pv=document.getElementById('prev');
+function go2(i){cur=Math.max(0,Math.min(S.length-1,i));var s=S[cur];M.innerHTML='';var d=E('<section class="sc on">'+s.h+'</section>');M.appendChild(d);M.scrollTop=0;if(cur>0){P.cur=cur;sv()}spark(innerWidth/2,innerHeight/3,8);document.getElementById('bar').style.width=(cur/(S.length-1)*100)+'%';nx.disabled=0;nx.style.display=s.nav===0||s.end?'none':'';pv.style.display=cur==0||s.nav===0?'none':'';pv.style.display=cur<=1?'none':'';if(s.init)s.init()}
+nx.onclick=function(){go2(cur+1)};pv.onclick=function(){go2(cur-1)};
+var P={cur:0,claimed:[]};try{P=Object.assign(P,JSON.parse(localStorage.getItem('diaryAE')||'{}'))}catch(e){}
+function sv(){try{localStorage.setItem('diaryAE',JSON.stringify(P))}catch(e){}}
+function spark(x,y,n,em){for(var i=0;i<(n||6);i++){var s=document.createElement('span');s.className='sp';s.textContent=em||['🤍','💗','✨','🌸'][i%4];s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(Math.random()*160-80)+'px');s.style.setProperty('--y',(-40-Math.random()*120)+'px');document.body.appendChild(s);setTimeout(function(z){z.remove()},1200,s)}}
+document.addEventListener('pointerdown',function(e){spark(e.clientX,e.clientY,e.target.closest&&e.target.closest('.b,.stk')?9:3)});
+var RS=['kamu selalu kasih kabar tiap mau pergi','pap random dari kamu bikin hari Adit cerah','kamu suka nyuruh Adit mamam','suara kamu bikin tenang','notif dari kamu itu yang paling ditunggu','sama kamu nyaman, walau baru kenal','kamu bilang akan tetap di sini sekarang dan seterusnya','kamu manja dan Adit suka','kamu orang yang disayang setelah mama','kamu sabar nunggu Adit balas','kamu cantik di VC, pasti lebih cantik kalau ketemu','ketemu kamu itu hal yang paling ditunggu'];
+function msInfo(){var n=new Date(),k=(n.getFullYear()-2026)*12+n.getMonth()-10;return{n:k,ok:(n.getDate()==23&&k>=1)||location.hash=='#tes'}}
+function openMs(){var o=document.getElementById('ov'),n=Math.max(1,msInfo().n),N=5,c=0,t=n==12?'Anniversary 1 tahun! 🎊':'Bulanan ke-'+n+' 🎉',iv;o.style.display='block';o.innerHTML='<h2 class="ctr">'+t+'</h2><p class="ctr">Pecahkan '+N+' balon untuk baca alasannya</p><div class="rs" id="rs"></div><button class="g" id="cl" style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0">Tutup</button>';boom();document.getElementById('cl').onclick=function(){o.style.display='none';o.innerHTML='';clearInterval(iv)};iv=setInterval(function(){if(c>=N)return;var b=document.createElement('div');b.className='bl';b.textContent='🎈';b.style.left=Math.random()*75+'%';b.style.background=['#ffb3c1','#bfe8d8','#ffd98a','#cdb4f6'][Math.floor(Math.random()*4)];b.style.animationDuration=(5+Math.random()*3)+'s';b.onpointerdown=function(){b.remove();var r=document.getElementById('rs');if(!r||c>=N)return;r.textContent='Adit sayang Eka karena '+RS[(n*5+c)%12];c++;boom();if(c==N){setTimeout(function(){r.innerHTML='Itu '+N+' dari ribuan alasan. Terima kasih sudah jadi milik Adit sebulan lagi 🤍<br>— Adit'},3000);if(P.claimed.indexOf(n)<0){P.claimed.push(n);sv()}}};o.appendChild(b);setTimeout(function(){b.remove()},8200)},900)}
+var HUG={h:'<div class="card ctr"><h2>Game 4: Isi hati penuh</h2><p>Ketuk pelukan secepat mungkin sebelum hatinya bocor!</p><button id="hug" aria-label="Peluk">🤗</button><div class="hb"><i id="hf"></i></div></div>',init:function(){var v=0,ok=0,nx=document.getElementById('next'),hf=document.getElementById('hf');nx.disabled=1;var t=setInterval(function(){if(!document.getElementById('hf'))return clearInterval(t);if(!ok){v=Math.max(0,v-.8);hf.style.width=v+'%'}},100);document.getElementById('hug').onclick=function(){if(ok)return;v=Math.min(100,v+6);hf.style.width=v+'%';if(v>=100){ok=1;boom();nx.disabled=0}}}};
+S.push(S.splice(7,1)[0]);S[S.length-1].end=1;S.splice(8,0,HUG);
+go2(0);
+</script>
+</body>
+</html>
